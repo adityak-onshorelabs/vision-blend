@@ -40,10 +40,12 @@ const ALL = "All";
 
 /**
  * `films`: the home page's brand films, one at a time in a swipeable carousel with no filters
- * (FilmCarousel below); the portfolio default is the filterable masonry.
+ * (FilmCarousel below). `testimonials`: the home page's client films, a grid of square cards with
+ * each film's line beneath (a swipeable row on phones). The portfolio default is the filterable masonry.
  */
-export function WorkGallery({ items, variant = "portfolio" }: { items: WorkItem[]; variant?: "portfolio" | "films" }) {
+export function WorkGallery({ items, variant = "portfolio" }: { items: WorkItem[]; variant?: "portfolio" | "films" | "testimonials" }) {
   const films = variant === "films";
+  const testimonials = variant === "testimonials";
   // Categories in the order they first appear, with a count each
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -128,8 +130,8 @@ export function WorkGallery({ items, variant = "portfolio" }: { items: WorkItem[
           alt=""
           fill
           // The first row is above the fold (it is the page's largest image); on the carousel, the first film
-          loading={j < (films ? 1 : 4) ? "eager" : undefined}
-          sizes={films ? "(min-width: 1360px) 1300px, 100vw" : "(min-width: 1360px) 310px, (min-width: 1280px) 23vw, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"}
+          loading={!testimonials && j < (films ? 1 : 4) ? "eager" : undefined}
+          sizes={films ? "(min-width: 1360px) 1300px, 100vw" : testimonials ? "(min-width: 1360px) 420px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 80vw" : "(min-width: 1360px) 310px, (min-width: 1280px) 23vw, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"}
           className="object-cover transition-transform duration-[900ms] ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       )}
@@ -171,7 +173,7 @@ export function WorkGallery({ items, variant = "portfolio" }: { items: WorkItem[
 
   return (
     <>
-      {!films && (
+      {variant === "portfolio" && (
         <>
           <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2 md:mb-10">
             {[[ALL, items.length] as const, ...categories].map(([name, count]) => (
@@ -190,6 +192,15 @@ export function WorkGallery({ items, variant = "portfolio" }: { items: WorkItem[
 
       {films ? (
         <FilmCarousel items={shown} card={card} open={open} />
+      ) : testimonials ? (
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 sm:overflow-visible lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+          {shown.map((w, j) => (
+            <li key={keyOf(w)} className="grid w-[80%] shrink-0 snap-start content-start gap-4 sm:w-auto">
+              {card(w, j)}
+              {w.line && <p className="max-w-[26ch] text-[clamp(1.15rem,1rem+0.5vw,1.4rem)] font-[340] leading-[1.25] tracking-[-0.015em]">{w.line}</p>}
+            </li>
+          ))}
+        </ul>
       ) : (
         <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4">
           {shown.map((w, j) => (

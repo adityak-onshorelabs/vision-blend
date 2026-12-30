@@ -108,6 +108,8 @@ export type WorkItem = {
   ratio: [number, number];
   /** Overrides Drive's thumbnail, for films whose first frame is a dark title card */
   poster?: string;
+  /** Testimonials: a line or figure the film itself puts on screen, shown under its card */
+  line?: string;
 };
 
 /**
@@ -159,28 +161,6 @@ export type Episode = {
    * video Instagram shows in a 16:9 box, black either side, is "pillarbox")
    */
   embed?: "landscape" | "pillarbox" | "reel";
-};
-
-/** A client on camera ("Behind the Blend"): a square film in the studio's Drive, played in Drive's player */
-export type Testimonial = {
-  ep: number;
-  name: string;
-  role?: string;
-  company: string;
-  industry: string;
-  /** Short facts from the film's own name card */
-  facts: string[];
-  /** A line the film itself puts on screen */
-  quote: string;
-  /** A figure the film shows, with its caption */
-  stat?: { value: string; text: string };
-  /** The film's chapter cards, in order */
-  chapters: string[];
-  drive: string;
-  /** Frame saved on the site (public/images/testimonials/) */
-  poster: string;
-  /** Running time, m:ss */
-  duration: string;
 };
 
 export type NavItem = { href: string; label: string; /** One line under the link in a dropdown */ text?: string };
@@ -317,6 +297,8 @@ export type Content = {
      * pieces (any industry's work), in order: the studio's brand films (13 Nov 2026).
      */
     films: { label: string; title: string; text: string; picks: string[] };
+    /** The "Behind the Blend" client films, in episode order. Posters live in public/images/testimonials/. */
+    testimonials: { label: string; title: string; text: string; items: WorkItem[] };
   };
   projects: Project[];
   industries: Industry[];
@@ -374,16 +356,6 @@ export type Content = {
     reels: Episode[];
     people: { label: string; title: string; text: string; features: { label: string; name?: string; date?: string; caption?: string; photo?: string }[] };
     apply: { label: string; title: string; text: string; openings: string; openingsText: string };
-  };
-  testimonialsPage: {
-    metaTitle: string;
-    metaDescription: string;
-    label: string;
-    title: string;
-    lead: string;
-    /** The "Behind the Blend" films, in episode order */
-    films: Testimonial[];
-    cta: { title: string; text: string; label: string };
   };
   partnersPage: {
     metaTitle: string;

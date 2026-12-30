@@ -12,8 +12,8 @@ import { hasLocale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
 
 /*
-  Home, in the confirmed order (brief, 11 Nov 2026): hero, our clients, brand films, A Week at
-  Vision Blend, start a project. The work index, industries, beliefs and process sections were
+  Home, in the confirmed order (brief, 11 Nov 2026): hero, our clients, brand films, client
+  testimonials (added 30 Dec 2026), A Week at Vision Blend, start a project. The work index, industries, beliefs and process sections were
   removed; the standalone Work page is gone, and industry portfolios sit behind their enquiry form.
 */
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   return { alternates: { canonical: `${siteUrl}/${lang}` } };
 }
 
-const TOTAL = 4;
+const TOTAL = 5;
 
 /** Every sector's client logos, taken in turn from each sector so the strip mixes them, without repeats */
 function mixedLogos(c: Content): ClientLogo[] {
@@ -79,9 +79,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
+      {h.testimonials.items.length > 0 && (
+        <section id="testimonials" className="band scroll-mt-[76px]" aria-labelledby="testimonials-title">
+          <div className="frame">
+            <SectionHead id="testimonials-title" label={h.testimonials.label} index={3} total={TOTAL} title={h.testimonials.title} text={h.testimonials.text} />
+            <WorkGallery items={h.testimonials.items} variant="testimonials" />
+          </div>
+        </section>
+      )}
+
       <section className="band band-dark" aria-labelledby="series-title">
         <div className="frame">
-          <SectionHead id="series-title" label={h.series.label} index={3} total={TOTAL} title={h.series.title} text={h.series.text} />
+          <SectionHead id="series-title" label={h.series.label} index={4} total={TOTAL} title={h.series.title} text={h.series.text} />
           <SeriesLinks episodes={c.episodes.filter((e) => e.ep > 0)} openLabel="play video" />
           <div className="mt-6 flex flex-wrap justify-between gap-3 text-[0.88rem] text-muted-foreground">
             <span>Previews load from Instagram</span>
@@ -95,7 +104,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section className="band" aria-labelledby="contact-title">
         <div className="frame">
-          <SectionHead id="contact-title" label={h.contact.label} index={4} total={TOTAL} title={h.contact.title} text={h.contact.text} />
+          <SectionHead id="contact-title" label={h.contact.label} index={5} total={TOTAL} title={h.contact.title} text={h.contact.text} />
           <div className="max-w-[860px]">
             <ProjectForm copy={c.forms} industries={c.industries.map(({ slug, name }) => ({ slug, name }))} idPrefix="home" />
           </div>

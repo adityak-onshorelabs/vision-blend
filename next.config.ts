@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       // The standalone Work page was removed (brief, 11 Nov 2026): the work now lives in each
       // industry's portfolio, behind its enquiry form
       { source: "/:lang/work", destination: "/:lang/industries", permanent: false },
+      // Testimonials moved onto the home page (30 Dec 2026)
+      { source: "/:lang/testimonials", destination: "/:lang#testimonials", permanent: false },
       // Hospitality and Services became one page (5 Nov 2026 brief)
       { source: "/:lang/industries/:old(hospitality|services)", destination: "/:lang/industries/hospitality-services", permanent: true },
       { source: "/:lang/industries/:old(hospitality|services)/:rest*", destination: "/:lang/industries/hospitality-services/:rest*", permanent: true },
